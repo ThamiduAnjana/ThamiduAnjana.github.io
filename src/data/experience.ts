@@ -3,7 +3,7 @@ import type { Experience } from './types';
 export const experiences: Experience[] = [
   {
     id: 'flexiata',
-    role: 'Associate Software Engineer',
+    role: 'Software Engineer',
     company: 'Flexiata (Pvt) Ltd',
     type: 'Full-time',
     period: '2022 — Present',

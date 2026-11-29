@@ -35,7 +35,7 @@ export const personal: Personal = {
   contactFormEndpoint: '',
   status: {
     enabled: true,
-    label: 'Associate Software Engineer @ Flexiata',
+    label: 'Software Engineer @ Flexiata',
     tone: 'active',
   },
   portrait: {
