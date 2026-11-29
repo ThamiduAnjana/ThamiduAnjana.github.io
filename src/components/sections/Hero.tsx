@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown, FileDown, MapPin, Send } from 'lucide-react';
+import { ArrowDown, FileDown, Send } from 'lucide-react';
 import { useRef } from 'react';
 import { personal } from '../../data/personal';
 import { ParticleField } from '../animations/ParticleField';
@@ -196,13 +196,8 @@ export function Hero({ ready }: { ready: boolean }) {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" aria-hidden />
             <div className="absolute inset-0 bg-[linear-gradient(140deg,rgba(79,124,255,0.18),transparent_45%,rgba(139,92,246,0.2))] mix-blend-overlay" aria-hidden />
-            <figcaption className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-3">
-              <div>
-                <p className="text-lg font-semibold">{personal.name}</p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-muted">
-                  <MapPin size={12} /> {personal.location}
-                </p>
-              </div>
+            <figcaption className="absolute left-5 top-5">
+              <span className="sr-only">{personal.name}, {personal.location}. </span>
               <span className="glass rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-cyan">
                 Since 2022
               </span>
@@ -234,7 +229,7 @@ export function Hero({ ready }: { ready: boolean }) {
             initial={{ opacity: 0, x: -30 }}
             animate={ready ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.9, ease: EASE, delay: 1.3 }}
-            className="glass absolute -bottom-10 -left-4 w-[78%] rounded-2xl p-4 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] sm:-left-12 sm:w-[72%]"
+            className="glass absolute -bottom-10 -left-3 !bg-[#0b0c12]/90 w-[88%] rounded-2xl p-4 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.9)] sm:-left-12 sm:w-[72%]"
             aria-hidden
           >
             <div className="mb-3 flex items-center gap-1.5">
@@ -243,7 +238,7 @@ export function Hero({ ready }: { ready: boolean }) {
               <span className="size-2.5 rounded-full bg-[#28c840]" />
               <span className="ml-2 font-mono text-[10px] text-dim">engineer.ts</span>
             </div>
-            <pre className="overflow-hidden font-mono text-[11px] leading-relaxed sm:text-xs">
+            <pre className="overflow-hidden font-mono text-[10px] leading-relaxed sm:text-xs">
               <span className="text-violet">const</span> <span className="text-cyan">engineer</span> = {'{'}
               {'\n'}  stack: [<span className="text-amber-300">'Angular'</span>, <span className="text-amber-300">'Laravel'</span>, <span className="text-amber-300">'.NET'</span>],
               {'\n'}  builds: <span className="text-amber-300">'business apps'</span>,
