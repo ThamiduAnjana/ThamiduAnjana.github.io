@@ -47,8 +47,6 @@ The site URL `https://thamiduanjana.github.io` is used in the files below. Chang
 - `public/robots.txt`
 - `public/sitemap.xml`
 
-
-
 ## Deployment
 
 The build uses `base: './'`, so the same `dist/` works at a domain root or under a sub-path.
@@ -60,12 +58,27 @@ The build uses `base: './'`, so the same `dist/` works at a domain root or under
 3. Framework preset **Vite**, build command `npm run build`, output directory `dist`.
 4. Deploy.
 
-### GitHub Pages
+### GitHub Pages (current setup)
 
-1. Push to a repository whose default branch is `main`.
-2. In the repo, go to **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-3. Each push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `dist/`.
-4. The site will be available at `https://<username>.github.io/<repo>/`. To use it as your main profile site, name the repo `<username>.github.io`.
+The site is live at **https://thamiduanjana.github.io/** and is served from the `gh-pages` branch of [ThamiduAnjana/ThamiduAnjana.github.io](https://github.com/ThamiduAnjana/ThamiduAnjana.github.io).
+
+To publish changes:
+
+```bash
+git add -A && git commit -m "Update portfolio"
+git push            # saves the source on main
+npm run deploy      # builds and pushes dist/ to the gh-pages branch
+```
+
+Repo setting: **Settings → Pages → Source: Deploy from a branch → `gh-pages` / root**.
+
+#### Optional: auto-deploy on every push
+
+`deploy/github-pages-workflow.yml` is a ready-made GitHub Actions workflow. It isn't active yet, because the Git login on this PC lacks GitHub's `workflow` permission and can't push workflow files. To turn it on:
+
+1. On GitHub, open the repo, choose **Add file → Create new file**, name it `.github/workflows/deploy.yml`, paste in the file's contents and commit.
+2. Change **Settings → Pages → Source** to **GitHub Actions**.
+3. Run `git pull`. From then on, every `git push` to `main` deploys automatically, and `npm run deploy` is no longer needed.
 
 ## Project structure
 
